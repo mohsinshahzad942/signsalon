@@ -1,4 +1,4 @@
-import { business, photos, services, site } from "@/data/business";
+import { business, services, site } from "@/data/business";
 import { whatsappUrl } from "@/lib/links";
 
 /** LocalBusiness (BeautySalon) structured data, built only from verified config. */
@@ -12,7 +12,7 @@ export function JsonLd() {
     alternateName: [business.nameArabic, business.signageName],
     url: site.url,
     telephone: business.phone.e164,
-    image: [photos.exterior, photos.lounge, photos.nailsBurgundy, photos.lashes1].map((p) => `${site.url}${p.src}`),
+    image: [`${site.url}/opengraph-image.jpg`],
     logo: `${site.url}/icon.svg`,
     address: {
       "@type": "PostalAddress",

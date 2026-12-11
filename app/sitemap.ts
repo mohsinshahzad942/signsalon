@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: "2026-12-11",
       changeFrequency: "monthly",
       priority: 1,
-      images: [`${site.url}/images/salon/salon-exterior.webp`, `${site.url}/images/salon/salon-pedicure-lounge.webp`],
     },
   ];
 }

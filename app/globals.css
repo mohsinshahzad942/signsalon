@@ -161,3 +161,27 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Hero lookbook controls */
+.lookbook-btn {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-midnight) 18%, transparent);
+  background: color-mix(in srgb, var(--color-porcelain) 70%, transparent);
+  color: var(--color-midnight);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.lookbook-btn:hover {
+  border-color: var(--color-champagne);
+  background: var(--color-porcelain);
+  transform: translateY(-1px);
+}
+.lookbook-btn:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}

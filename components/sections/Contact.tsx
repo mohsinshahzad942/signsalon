@@ -84,7 +84,7 @@ export function Contact() {
         <Reveal delay={0.15} className="relative">
           <div className="relative h-full min-h-[420px] overflow-hidden rounded-[30px] border border-ivory/10 bg-midnight-soft shadow-[0_60px_100px_-50px_rgba(0,0,0,.8)]">
             {/* Shown while the map loads, or if a browser blocks Google Maps embeds. */}
-            <Image src={photos.exterior.src} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-40" />
+            <Image src={photos.salon.src} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover opacity-40" />
             <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/60 to-midnight/20" />
             <iframe
               title={`Map showing ${business.name}, ${a.area}, Abu Dhabi`}

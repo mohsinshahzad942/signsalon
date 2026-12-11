@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /** Soft studio reflections without downloading an HDR file. */
-function StudioEnvironment() {
+export function StudioEnvironment() {
   const gl = useThree((s) => s.gl);
   const env = useMemo(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
@@ -20,7 +20,7 @@ function StudioEnvironment() {
 }
 
 /** The signature: a champagne-gold ring echoing the salon's emblem, drifting and turning toward the cursor. */
-function SignatureRing() {
+export function SignatureRing() {
   const group = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh>(null);
   useFrame((state, delta) => {
@@ -56,7 +56,7 @@ function SignatureRing() {
 
 type PearlProps = { position: [number, number, number]; scale: number; speed: number; seed: number; color?: string; glass?: boolean };
 
-function Pearl({ position, scale, speed, seed, color = "#fbf5ee", glass = false }: PearlProps) {
+export function Pearl({ position, scale, speed, seed, color = "#fbf5ee", glass = false }: PearlProps) {
   const ref = useRef<THREE.Mesh>(null);
   useFrame((state) => {
     if (!ref.current) return;

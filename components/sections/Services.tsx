@@ -7,15 +7,10 @@ import { Emblem } from "@/components/ui/Logo";
 import { services, type Service } from "@/data/business";
 import { bookingAction, serviceEnquiry } from "@/lib/links";
 
-/** Bento placement on large screens, keyed by slug. Unknown slugs flow naturally. */
+/** Wide cards on large screens, keyed by slug. Unknown slugs flow naturally. */
 const placement: Record<string, string> = {
-  nails: "lg:col-start-1 lg:row-start-1 lg:row-span-2",
-  makeup: "lg:col-start-2 lg:row-start-1",
-  "hair-styling": "lg:col-start-3 lg:row-start-1",
-  "hair-colour": "lg:col-start-2 lg:row-start-2",
-  lashes: "lg:col-start-3 lg:row-start-2 lg:row-span-2",
-  facials: "lg:col-start-1 lg:row-start-3",
-  massage: "lg:col-start-2 lg:row-start-3",
+  nails: "lg:col-span-2",
+  massage: "lg:col-span-2",
 };
 
 const tones = ["bg-midnight text-ivory", "bg-sand text-midnight", "bg-porcelain text-midnight", "bg-[#f3e3e6] text-midnight"];
@@ -43,7 +38,7 @@ function Enquire({ s, light }: { s: Service; light: boolean }) {
 function ServiceCard({ s, index }: { s: Service; index: number }) {
   if (s.photo) {
     return (
-      <TiltCard className="group h-full min-h-[460px] overflow-hidden rounded-[28px] bg-midnight">
+      <TiltCard className="group h-full min-h-[480px] overflow-hidden rounded-[28px] bg-midnight">
         <Image
           src={s.photo.src}
           alt={s.photo.alt}
@@ -118,9 +113,9 @@ export function Services() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid auto-rows-[minmax(300px,auto)] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 3) * 0.08} className={`h-full ${placement[s.slug] ?? ""} ${s.photo ? "sm:row-span-2" : ""}`}>
+            <Reveal key={s.slug} delay={(i % 3) * 0.08} className={`h-full ${placement[s.slug] ?? ""} `}>
               <ServiceCard s={s} index={i} />
             </Reveal>
           ))}

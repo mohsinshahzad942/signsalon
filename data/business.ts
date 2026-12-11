@@ -18,8 +18,8 @@ export type Photo = {
   alt: string;
   width: number;
   height: number;
-  /** Original file on Google Maps, uploaded by the business. Used by `npm run photos:originals`. */
-  googleOriginal?: string;
+  /** Source page of a stock photo (for credit). */
+  credit?: string;
 };
 
 export type Service = {
@@ -40,63 +40,43 @@ export type Review = {
   text: string; // verbatim
 };
 
-const G = "https://lh3.googleusercontent.com/gps-cs-s/";
+const unsplash = (id: string, ar: "4:5" | "1:1" | "3:4", alt: string, page: string): Photo => {
+  const [w, h] = ar.split(":").map(Number);
+  return {
+    src: `https://images.unsplash.com/photo-${id}?fit=crop&crop=faces,entropy&ar=${ar}`,
+    alt,
+    width: 1600,
+    height: Math.round((1600 * h) / w),
+    credit: `https://unsplash.com/photos/${page}`,
+  };
+};
 
 /* ── Photos ──────────────────────────────────────────────────────────────────
- * [VERIFIED] All photos below were uploaded to Google Maps "By owner".
- * The local copies are web-sized captures. Run `npm run photos:originals` on a
- * normal internet connection to replace them with the full-resolution files.
+ * High-resolution stock photography from Unsplash (free to use under the
+ * Unsplash License: https://unsplash.com/license). Served straight from the
+ * Unsplash CDN at the size each screen needs (up to 4K), so nothing heavy is
+ * stored in the repo. These are illustrative images of each service, not
+ * photographs of this salon's own clients; swap in the salon's own photos any
+ * time by changing `src` to a file in /public.
  */
 export const photos = {
-  nailsBurgundy: {
-    src: "/images/salon/nails-burgundy-glitter.webp",
-    alt: "Burgundy glitter almond nails finished at Sign Ladies Salon, Khalifa City A",
-    width: 405,
-    height: 731,
-    googleOriginal: G + "ANWiy9SdKQ3J710zVuBYgHH0VCL9KT8LjvVHDiMs-jRT5fNpPfVzkrQMU7JAVB8jCdxIxm1HFjH9zOfBI54bRH-y0OwHxDjnHMCXFR5SajAz7CXS21yeJLuifSLbqg_5ZIareJuqo4i1",
-  },
-  nailsGraphic: {
-    src: "/images/salon/nails-graphic-art.webp",
-    alt: "Lilac and black graphic nail art by Sign Ladies Salon",
-    width: 405,
-    height: 731,
-    googleOriginal: G + "ANWiy9TWRJRV0ZKUhNNBAusw01vYbyYIg9_p9UT8DFus49N1TnxVPLYr4HIyztFX3UaCQ3YpUIQRVng2jmPpX4CoZNuQx5sbA5RghVGiHtj4_-vo9Rkb0gbIS2Px2cSjRxteFYhLFwrm",
-  },
-  nailsNavy: {
-    src: "/images/salon/nails-navy-evil-eye.webp",
-    alt: "Navy gel nails with evil-eye and hamsa accent nails at Sign Ladies Salon",
-    width: 673,
-    height: 731,
-    googleOriginal: G + "ANWiy9RBmDLRAXU8Uadfo1rvb2wehWJAc3X9SRP-Y63wKOkGXtK0T0TfR1JQwqf4bskevsO9PvYK5mLFRkjooqFdATJenNJRd01NP_6tQmoJpJUZPJLWXfxWcXBJ41j31IbF7Vj2QNCF",
-  },
-  lounge: {
-    src: "/images/salon/salon-pedicure-lounge.webp",
-    alt: "Pedicure lounge with blush velvet chairs inside Sign Ladies Salon, Khalifa City A",
-    width: 410,
-    height: 731,
-    googleOriginal: G + "ANWiy9R5Rc6wrlQvqMTrU3Do9MF_Dz6wccmx_nNnjpJ2vUopKnC1nAvljKt6IhAaJs1fM5TBebjKZ1cc1Z6RfOUwpY7oVk3asZrADdig0x12gQFt6Bh7puBFw_caPKHOCuoT3h7RrEaG",
-  },
-  lashes1: {
-    src: "/images/salon/lashes-before-after-1.webp",
-    alt: "Eyelash extension before and after, natural volume set, Sign Ladies Salon",
-    width: 747,
-    height: 731,
-    googleOriginal: G + "ANWiy9T-rW0Y3LyWAj1kzCs3JVN7eL1w00E8yRsOfSScKWDNrE5ulV11z_PUd3PaWzCJ49XiLa-BNSPFwuhqc9oMUF1ebVCmwLDEXuLSNmNk8aFWAy9bSzO2LSXDSxIpY7IifetTRXGMoA",
-  },
-  lashes2: {
-    src: "/images/salon/lashes-before-after-2.webp",
-    alt: "Eyelash extension before and after, fuller wispy set, Sign Ladies Salon",
-    width: 745,
-    height: 731,
-    googleOriginal: G + "ANWiy9R0OyNnPxnhc-C4EKpsK41bd-OFhisN-MTDHWL8dm1yPnpigs3kLQHZ7ytTJlNuakKBccavffTSBWzFx_Keo6jI-eWrq7Ed1G_iVvfPtvkYIGeGoTmez5FMOxao-aBYHY2UodWiOw",
-  },
-  exterior: {
-    src: "/images/salon/salon-exterior.webp",
-    alt: "Sign Beauty Salon storefront sign above As Sunna Street, Khalifa City A, Abu Dhabi",
-    width: 882,
-    height: 664,
-    googleOriginal: G + "ANWiy9RlLa4Gh02PdaIgOMVtUnjfqHAkrZeKwGqMmO61hu9utcb6gb_ts-HR6frk4U33O7VPyvv5xiCCCpk7oqp2X5zaJZwNmev3p8Q7HM90vJ8Q8UTN8DAeND74hzt-q-Fcullf_DK5",
-  },
+  portrait: unsplash("1544717304-a2db4a7b16ee", "4:5", "Woman with glowing, healthy skin and long smooth hair", "y2T5hT7pWx4"),
+  glam: unsplash("1699206791200-414d95e68450", "4:5", "Soft glam makeup with luminous skin and a sleek low bun", "Zscl2b_wrCU"),
+  nailArt: unsplash("1777287216954-2b4b22bb6bf2", "4:5", "Metallic and jewelled stiletto nail art", "womans-hands-with-metallic-and-jeweled-stiletto"),
+  manicure: unsplash("1632345031435-8727f6897d53", "4:5", "Manicurist shaping and polishing a client's nails", "a-woman-getting-her-nails-done-at-a-nail-salon"),
+  makeup: unsplash("1773688189414-7637b9b138e1", "4:5", "Makeup artist applying blush in a bright salon", "a-makeup-artist-applies-blush-to-a-womans-face"),
+  eyeMakeup: unsplash("1709477542170-f11ee7d471a0", "4:5", "Eye makeup applied with a fine brush", "Bv8pYo9"),
+  lashes: unsplash("1589710751893-f9a6770ad71b", "4:5", "Lash technician applying eyelash extensions", "sRSRu"),
+  lashDetail: unsplash("1548902378-2ec44c906391", "1:1", "Close-up of long, defined lashes", "Wude2F3CMss"),
+  blowDry: unsplash("1580618672591-eb180b1a973f", "4:5", "Stylist blow-drying hair with a round brush", "FkAZqQJTbXM"),
+  waves: unsplash("1785456283212-338f5bc44d50", "4:5", "Soft blonde and brunette waves", "RpFQdgJ9gQw"),
+  colour: unsplash("1707812343087-c9ff9e5abb43", "4:5", "Colourist painting highlights with foils", "a-woman-is-getting-her-hair-cut-by-a-hair-stylist"),
+  facial: unsplash("1616394584738-fc6e612e71b9", "4:5", "Relaxing facial with a cream mask", "woman-lying-on-blue-towel-with-white-cream"),
+  facialMask: unsplash("1570172619644-dfd03ed5d881", "4:5", "Therapist applying a facial mask with a brush", "woman-receiving-facial-mask-treatment"),
+  massage: unsplash("1745327883508-b6cd32e5dde5", "4:5", "Calming back massage in soft daylight", "massage-therapist-giving-a-back-massage"),
+  salon: unsplash("1626383137804-ff908d2753a2", "4:5", "Bright, modern salon with styling stations", "woman-in-white-shirt-standing-near-black"),
+  pedicure: unsplash("1519415510236-718bdfcd89c8", "4:5", "Pedicure with fresh flowers", "qeuJczNo54w"),
+  bridal: unsplash("1684868265714-fd2300637c23", "4:5", "Bride with traditional bridal makeup and jewellery", "a-woman-in-a-bridal-outfit-with-a-nose-ring"),
 } satisfies Record<string, Photo>;
 
 export const business = {
@@ -214,7 +194,7 @@ export const services: Service[] = [
     description:
       "Classic and luxury manicures and pedicures with long-wear gel polish, plus hand-painted nail art.",
     includes: ["Gel manicure", "Luxury pedicure", "Nail art"],
-    photo: photos.nailsBurgundy,
+    photo: photos.nailArt,
   },
   {
     slug: "makeup",
@@ -222,6 +202,7 @@ export const services: Service[] = [
     description:
       "Occasion and event makeup, from a soft natural glow to a full evening look. Makeup is the most-mentioned service in the salon's Google reviews.",
     includes: ["Occasion makeup", "Soft glam", "Evening looks"],
+    photo: photos.makeup,
   },
   {
     slug: "hair-styling",
@@ -229,6 +210,7 @@ export const services: Service[] = [
     description:
       "Blow-dries, brushing and styled hair for every occasion, from smooth volume to sculpted waves and ponytails.",
     includes: ["Blow-dry & brushing", "Occasion hairstyles", "Waves & updos"],
+    photo: photos.blowDry,
   },
   {
     slug: "hair-colour",
@@ -236,6 +218,7 @@ export const services: Service[] = [
     description:
       "Colour, full highlights and colour correction, with care for hair that needs a little extra attention.",
     includes: ["Full colour", "Highlights", "Haircuts"],
+    photo: photos.colour,
   },
   {
     slug: "lashes",
@@ -243,19 +226,21 @@ export const services: Service[] = [
     description:
       "Lash extensions designed around your eye shape, from a natural lift to a fuller, wispy set.",
     includes: ["Natural sets", "Volume sets", "Lash refills"],
-    photo: photos.lashes1,
+    photo: photos.lashes,
   },
   {
     slug: "facials",
     name: "Facials",
     description: "Relaxing facial treatments and skin cleansing to leave skin fresh and calm.",
     includes: ["Facial treatments", "Skin cleansing"],
+    photo: photos.facialMask,
   },
   {
     slug: "massage",
     name: "Massage",
     description: "Full-body relaxation massage in a calm, women-only space.",
     includes: ["Full-body massage", "Relaxation massage"],
+    photo: photos.massage,
   },
 ];
 
@@ -305,13 +290,18 @@ export const reviews: Review[] = [
 
 /** Gallery order (masonry). Owner-uploaded photos only. */
 export const gallery: Photo[] = [
-  photos.lashes1,
-  photos.nailsBurgundy,
-  photos.lounge,
-  photos.nailsNavy,
-  photos.exterior,
-  photos.nailsGraphic,
-  photos.lashes2,
+  photos.portrait,
+  photos.nailArt,
+  photos.lashes,
+  photos.waves,
+  photos.makeup,
+  photos.facial,
+  photos.bridal,
+  photos.manicure,
+  photos.lashDetail,
+  photos.blowDry,
+  photos.pedicure,
+  photos.eyeMakeup,
 ];
 
 /** Site-level settings (env-driven so nothing fake is hard-coded). */
@@ -325,3 +315,16 @@ export const site = {
     "Discover Sign Ladies Salon in Khalifa City A, Abu Dhabi. Explore our beauty services, view our gallery and book your appointment.",
   locale: "en_AE",
 };
+
+/* ── Hero lookbook ─────────────────────────────────────────────────────────
+ * The order the photos walk forward in the 3D hero. `focus` is the crop point
+ * (like CSS object-position) if a photo needs it.
+ */
+export const lookbook: { photo: Photo; label: string; focus?: string }[] = [
+  { photo: photos.portrait, label: "Signature glow" },
+  { photo: photos.glam, label: "Makeup" },
+  { photo: photos.nailArt, label: "Nail artistry" },
+  { photo: photos.lashes, label: "Lash extensions" },
+  { photo: photos.waves, label: "Hair styling" },
+  { photo: photos.facialMask, label: "Facials" },
+];

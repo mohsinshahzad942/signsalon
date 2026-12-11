@@ -16,16 +16,16 @@ export function About() {
           <div className="relative mx-auto max-w-[560px] [perspective:1200px]">
             <figure className="overflow-hidden rounded-[28px] shadow-[0_50px_90px_-40px_rgba(20,28,58,.55)] [transform:rotateY(8deg)]">
               <Image
-                src={photos.exterior.src}
-                alt={photos.exterior.alt}
-                width={photos.exterior.width}
-                height={photos.exterior.height}
+                src={photos.makeup.src}
+                alt={photos.makeup.alt}
+                width={photos.makeup.width}
+                height={photos.makeup.height}
                 sizes="(min-width:1024px) 560px, 92vw"
-                className="h-auto w-full"
+                className="aspect-[4/5] h-auto w-full object-cover object-center"
               />
             </figure>
             <figure className="absolute -right-3 -bottom-16 w-[42%] overflow-hidden rounded-[22px] border-[6px] border-ivory shadow-[0_40px_70px_-30px_rgba(20,28,58,.6)] md:-right-10">
-              <Image src={photos.lounge.src} alt={photos.lounge.alt} width={photos.lounge.width} height={photos.lounge.height} sizes="240px" className="h-auto w-full" />
+              <Image src={photos.nailArt.src} alt={photos.nailArt.alt} width={photos.nailArt.width} height={photos.nailArt.height} sizes="240px" className="h-auto w-full" />
             </figure>
             <div className="absolute -top-8 -left-4 rounded-2xl bg-porcelain/90 px-5 py-4 shadow-[0_24px_60px_-28px_rgba(20,28,58,.5)] backdrop-blur md:-left-10">
               <p className="display text-4xl text-midnight">{business.google.rating.toFixed(1)}</p>

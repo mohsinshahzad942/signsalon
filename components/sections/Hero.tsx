@@ -1,14 +1,12 @@
 "use client";
-import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Clock, MapPin } from "lucide-react";
 import { BookButton } from "@/components/ui/BookButton";
 import { Stars } from "@/components/ui/Icons";
-import { business, photos } from "@/data/business";
+import { business } from "@/data/business";
+import { DepthLookbook } from "@/components/three/DepthLookbook";
 
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
 
 function supportsWebGL() {
   try {
@@ -24,7 +22,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const [use3D, setUse3D] = useState(false);
   const [inView, setInView] = useState(true);
 
@@ -48,28 +45,6 @@ export function Hero() {
     return () => io.disconnect();
   }, []);
 
-  // Pointer-driven tilt for the photo stack (CSS 3D, works without WebGL).
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 60, damping: 18 });
-  const sy = useSpring(py, { stiffness: 60, damping: 18 });
-  const rotY = useTransform(sx, [-1, 1], [-9, 9]);
-  const rotX = useTransform(sy, [-1, 1], [7, -7]);
-  const shiftA = useTransform(sx, [-1, 1], [-14, 14]);
-  const shiftB = useTransform(sx, [-1, 1], [10, -10]);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = stageRef.current?.getBoundingClientRect();
-    if (!r) return;
-    px.set(((e.clientX - r.left) / r.width) * 2 - 1);
-    py.set(((e.clientY - r.top) / r.height) * 2 - 1);
-  };
-  const onLeave = () => {
-    px.set(0);
-    py.set(0);
-  };
-
   // Gentle exit as the visitor scrolls on.
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120]);
@@ -82,8 +57,6 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
       className="grain relative isolate overflow-hidden pt-28 pb-16 md:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-10"
       aria-labelledby="hero-title"
     >
@@ -94,7 +67,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ivory" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.08fr_1fr] lg:gap-8">
+      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-12 px-5 md:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-6">
         {/* Copy */}
         <motion.div style={{ y: copyY, opacity: copyOpacity }} className="relative z-10">
           <motion.a
@@ -169,52 +142,15 @@ export function Hero() {
           </motion.ul>
         </motion.div>
 
-        {/* 3D stage */}
+        {/* 3D stage: the salon's photos in a line that recedes into the haze (three.js, CSS 3D fallback) */}
         <motion.div
-          ref={stageRef}
           style={{ y: stageY }}
-          initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, delay: 0.2, ease }}
-          className="relative mx-auto aspect-square w-full max-w-[620px] [perspective:1400px]"
+          className="relative mx-auto aspect-[1/1.08] w-full max-w-[660px] sm:aspect-[1/0.95] lg:aspect-[1/1.02]"
         >
-          {/* WebGL ring + pearls, or a CSS ring fallback */}
-          <div className="absolute inset-[-6%]">
-            {use3D ? (
-              <HeroScene active={inView} eventSource={sectionRef} />
-            ) : (
-              <div aria-hidden className="absolute inset-[12%] rounded-full border-[10px] border-champagne/70 shadow-[0_30px_80px_-30px_rgba(156,122,65,.6),inset_0_0_30px_rgba(255,255,255,.6)] [border-image:none]">
-                <div className="absolute inset-3 rounded-full border border-rose/40" />
-              </div>
-            )}
-          </div>
-
-          <motion.div style={{ rotateX: rotX, rotateY: rotY }} className="absolute inset-0 [transform-style:preserve-3d]">
-            {/* back-left: the pedicure lounge */}
-            <motion.figure
-              style={{ x: shiftB }}
-              className="absolute top-[6%] left-[4%] w-[33%] overflow-hidden rounded-[22px] shadow-[0_40px_70px_-30px_rgba(20,28,58,.55)] [transform:translateZ(-60px)_rotate(-5deg)]"
-            >
-              <Image src={photos.lounge.src} alt={photos.lounge.alt} width={photos.lounge.width} height={photos.lounge.height} priority sizes="(min-width:1024px) 210px, 33vw" className="h-auto w-full" />
-            </motion.figure>
-
-            {/* back-right: nails */}
-            <motion.figure
-              style={{ x: shiftA }}
-              className="absolute top-[2%] right-[3%] w-[36%] overflow-hidden rounded-[22px] shadow-[0_40px_70px_-30px_rgba(20,28,58,.55)] [transform:translateZ(-20px)_rotate(6deg)]"
-            >
-              <Image src={photos.nailsBurgundy.src} alt={photos.nailsBurgundy.alt} width={photos.nailsBurgundy.width} height={photos.nailsBurgundy.height} priority sizes="(min-width:1024px) 230px, 36vw" className="h-auto w-full" />
-            </motion.figure>
-
-            {/* front: lashes */}
-            <figure className="absolute bottom-[5%] left-1/2 w-[56%] overflow-hidden rounded-[26px] bg-porcelain p-2 shadow-[0_60px_90px_-35px_rgba(20,28,58,.65)] [transform:translateX(-50%)_translateZ(80px)]">
-              <Image src={photos.lashes1.src} alt={photos.lashes1.alt} width={photos.lashes1.width} height={photos.lashes1.height} priority sizes="(min-width:1024px) 340px, 56vw" className="h-auto w-full rounded-[20px]" />
-              <figcaption className="flex items-center justify-between px-2 pt-2.5 pb-1 text-[0.7rem] tracking-[0.18em] text-midnight/70 uppercase">
-                <span>Lash extensions</span>
-                <span className="font-script text-xl tracking-normal text-rose normal-case">Sign</span>
-              </figcaption>
-            </figure>
-          </motion.div>
+          <DepthLookbook reduce={!!reduce} active={inView} webgl={use3D} eventSource={sectionRef} />
         </motion.div>
       </div>
     </section>

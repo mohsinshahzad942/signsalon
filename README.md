@@ -52,28 +52,29 @@ Mark `booking_click`, `whatsapp_click` and `phone_click` as key events in GA4.
 
 ## Photos
 
-All photos are the salon's own uploads on Google Maps ("By owner"). The files in `public/images/salon/`
-are web-sized copies. To swap in the full-resolution originals, run on a normal connection:
+The site uses high-resolution stock photography from [Unsplash](https://unsplash.com), free to use
+under the [Unsplash License](https://unsplash.com/license). Images are served from the Unsplash CDN
+at exactly the size each screen needs (up to 4K, AVIF/WebP), so nothing heavy lives in the repo.
+Each photo's source page is kept in its `credit` field in `data/business.ts`.
 
-```bash
-npm run photos:originals
-```
-
-then update the `width`/`height` the script prints in `data/business.ts`. To add new photos, drop
-WebP/JPG files in `public/images/salon/`, add them to `photos` and `gallery` in `data/business.ts`.
+They illustrate each service; they are not photos of the salon's own clients. To use the salon's own
+photos instead, drop files in `public/images/`, and point `src` (plus `width`/`height`) at them in
+`photos` in `data/business.ts`. The services, gallery and 3D hero all read from there.
 
 ## SEO included
 
 Unique title and description, single H1, semantic sections with H2/H3, `BeautySalon` JSON-LD
-(address, geo, hours, services, map), Open Graph and Twitter images built from the storefront sign,
+(address, geo, hours, services, map), Open Graph and Twitter share images,
 canonical URL, `sitemap.xml`, `robots.txt`, geo meta tags, descriptive alt text, AVIF/WebP images,
 lazy loading, and self-hosted fonts.
 
 ## 3D, motion and accessibility
 
-- Hero: a WebGL champagne-gold ring (echoing the salon's emblem) with floating pearls, behind a CSS-3D
-  stack of real salon photos that tilts with the cursor. Loads after first paint, pauses off-screen.
-- Skipped automatically for reduced-motion users, data-saver, low-memory devices and browsers without
-  WebGL; a static CSS ring takes its place.
+- Hero: a three.js scene. Six photos stand in a line that recedes into champagne fog, with the gold
+  signature ring and pearls floating behind them. It plays on its own; drag, swipe, tap a photo or use
+  the arrow keys to walk the line forward. The camera drifts with the cursor. Loads after first paint,
+  pauses off-screen. The hero lookbook order lives in `lookbook` in `data/business.ts`.
+- Reduced-motion users, data-saver, low-memory devices and browsers without WebGL get the same line
+  drawn with CSS 3D transforms instead (no autoplay with reduced motion).
 - Services: 3D tilt cards. Gallery: masonry with full-screen viewer (keyboard: ← → Esc).
 - Skip link, visible focus rings, 44 px+ tap targets, `prefers-reduced-motion` respected.

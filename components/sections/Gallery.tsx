@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { business, gallery } from "@/data/business";
+import { gallery } from "@/data/business";
 
 export function Gallery() {
   const [active, setActive] = useState<number | null>(null);
@@ -43,10 +43,10 @@ export function Gallery() {
           <div>
             <p className="eyebrow">Gallery</p>
             <h2 id="gallery-title" className="display mt-5 text-[clamp(2.6rem,5.4vw,4.8rem)] text-midnight">
-              Real work, <em className="text-rose">real clients</em>
+              The art of <em className="text-rose">feeling beautiful</em>
             </h2>
           </div>
-          <p className="max-w-sm text-muted">Photographs shared by {business.name} on its Google Business Profile. Tap any image to view it full screen.</p>
+          <p className="max-w-sm text-muted">Hair, makeup, nails, lashes and skin: a glimpse of the looks and treatments you can book with us. Tap any image to view it full screen.</p>
         </Reveal>
 
         <div className="mt-14 columns-2 gap-3 sm:gap-5 lg:columns-3 [&>*]:mb-3 sm:[&>*]:mb-5">
